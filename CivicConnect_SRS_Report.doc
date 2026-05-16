@@ -1,0 +1,184 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+    <meta charset="utf-8">
+    <title>Software Requirements Specification</title>
+    <style>
+        body { font-family: 'Calibri', sans-serif; line-height: 1.5; }
+        h1, h2, h3 { color: #2F5496; }
+        h1 { font-size: 24pt; text-align: center; margin-top: 50px; }
+        h2 { font-size: 18pt; margin-top: 20px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { font-size: 14pt; margin-top: 15px; }
+        p { margin-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+
+<h1>Software Requirements Specification</h1>
+<h2 style="text-align:center; border:none;">Civic-Connect: Smart City Complaint Management System</h2>
+
+<br><br>
+<p><strong>Course Code:</strong> [Insert Course Code]</p>
+<p><strong>Course Name:</strong> [Insert Course Name]</p>
+<p><strong>Student Names:</strong> [Insert Student Name(s)]</p>
+<p><strong>Student Registration Numbers:</strong> [Insert Reg Numbers]</p>
+<br>
+<p><strong>Prepared for:</strong> Continuous Assessment 3, Spring 2025</p>
+
+<br><br><br>
+
+<h2>Table of Contents</h2>
+<ol>
+    <li>Introduction</li>
+    <li>General Description</li>
+    <li>Specific Requirements</li>
+    <li>Analysis Models</li>
+    <li>Github Link</li>
+    <li>Deployed Link</li>
+    <li>Client Approval Proof</li>
+    <li>Client Location Proof</li>
+    <li>Transaction ID Proof</li>
+    <li>Email Acknowledgement</li>
+    <li>GST No</li>
+</ol>
+
+<br clear=all style='mso-special-character:line-break;page-break-before:always'>
+
+<h2>1. Introduction</h2>
+<h3>1.1 Purpose</h3>
+<p>The purpose of this Software Requirements Specification (SRS) is to document the complete requirements for the "Civic-Connect" system. This document will serve as the primary guide for software engineers, designers, and testers to implement and verify the software product.</p>
+
+<h3>1.2 Scope</h3>
+<p><strong>Product Name:</strong> Civic-Connect: Smart City Complaint Management System</p>
+<p><strong>Description:</strong> Civic-Connect is a web-based platform designed to bridge the gap between citizens and municipal authorities.</p>
+<ul>
+    <li><strong>What it will do:</strong> Allow citizens to register, report infrastructure issues (like potholes, broken streetlights) with image proof and geolocation, track complaint status, and receive notifications. It will allow administrators to verify and assign complaints to municipal workers. It will allow workers to update the status of assigned tasks.</li>
+    <li><strong>Benefits/Goals:</strong> To provide an effective, transparent, parameter-driven reporting capability with real-time updates, ensuring faster civic response times and clear department monitoring.</li>
+</ul>
+
+<h3>1.3 Definitions, Acronyms, and Abbreviations</h3>
+<ul>
+    <li><strong>SRS:</strong> Software Requirements Specification</li>
+    <li><strong>RBAC:</strong> Role-Based Access Control</li>
+    <li><strong>UI/UX:</strong> User Interface / User Experience</li>
+</ul>
+
+<h3>1.4 References</h3>
+<ul>
+    <li>Laravel 11 Framework Documentation</li>
+    <li>MongoDB Database Documentation</li>
+    <li>Leaflet.js Mapping Library Documentation</li>
+</ul>
+
+<h3>1.5 Overview</h3>
+<p>The rest of this document outlines the general description of the system, including user characteristics and constraints, followed by specific functional and non-functional requirements. It concludes with analysis models and project deployment proofs.</p>
+
+<h2>2. General Description</h2>
+<h3>2.1 Product Perspective</h3>
+<p>Civic-Connect is an independent, newly developed web application. It relies on a Laravel (PHP) backend, MongoDB for flexible document storage (NoSQL), and integrates Leaflet.js for mapping and geolocation capabilities.</p>
+
+<h3>2.2 Product Functions</h3>
+<ul>
+    <li><strong>User Authentication & RBAC:</strong> Secure login and registration for Citizens, Workers, and Admins.</li>
+    <li><strong>Complaint Reporting:</strong> Form submission with title, category, description, geolocation (map pin), and image upload.</li>
+    <li><strong>Complaint Tracking:</strong> A visual timeline/progress bar showing statuses (Pending, Verified, In Progress, Resolved, Closed).</li>
+    <li><strong>Admin Dashboard:</strong> Centralized view to verify complaints and assign them to specific workers.</li>
+    <li><strong>Worker Dashboard:</strong> View assigned tasks and update statuses with comments.</li>
+</ul>
+
+<h3>2.3 User Characteristics</h3>
+<ul>
+    <li><strong>Citizens:</strong> General public with basic internet browsing skills. Require an intuitive, mobile-friendly interface.</li>
+    <li><strong>Workers:</strong> Field staff who need clear, concise task lists and easy status update forms.</li>
+    <li><strong>Admins:</strong> Municipal supervisors who need analytical views, verification capabilities, and assignment controls.</li>
+</ul>
+
+<h3>2.4 General Constraints</h3>
+<ul>
+    <li>Must run on modern web browsers (Chrome, Firefox, Safari, Edge).</li>
+    <li>Requires an active internet connection for map rendering and image uploads.</li>
+</ul>
+
+<h3>2.5 Assumptions and Dependencies</h3>
+<ul>
+    <li><strong>Assumption:</strong> Users have access to a device with a camera or file system to upload proof of issues.</li>
+    <li><strong>Dependency:</strong> MongoDB server must be running and accessible for data persistence.</li>
+</ul>
+
+<h2>3. Specific Requirements</h2>
+<h3>3.1 External Interface Requirements</h3>
+<h4>3.1.1 User Interfaces</h4>
+<p>Modern, responsive UI adopting a split-screen government portal aesthetic. Minimalist color palette utilizing trustworthy navy blues and crisp whites. Dashboard layouts tailored to the user's specific role.</p>
+<h4>3.1.2 Hardware Interfaces</h4>
+<p>None specified beyond standard client devices (PC, smartphone).</p>
+<h4>3.1.3 Software Interfaces</h4>
+<p>Database: MongoDB. Maps: Leaflet.js.</p>
+<h4>3.1.4 Communications Interfaces</h4>
+<p>HTTP/HTTPS protocols for web traffic. SMTP configuration for automated email notifications.</p>
+
+<h3>3.2 Functional Requirements</h3>
+
+<h4>3.2.1 User Authentication and Authorization</h4>
+<p><strong>3.2.1.1 Introduction:</strong> Secure access to the system.<br>
+<strong>3.2.1.2 Inputs:</strong> Email, Password, Role (during registration), Name.<br>
+<strong>3.2.1.3 Processing:</strong> Hash passwords, validate against DB, establish session via Laravel Auth.<br>
+<strong>3.2.1.4 Outputs:</strong> Redirect to appropriate dashboard (Citizen, Admin, Worker).<br>
+<strong>3.2.1.5 Error Handling:</strong> Invalid credentials trigger validation messages on the UI.</p>
+
+<h4>3.2.2 Complaint Management (Citizen)</h4>
+<p><strong>3.2.2.1 Introduction:</strong> Citizens reporting a new issue.<br>
+<strong>3.2.2.2 Inputs:</strong> Title, Category, Description, Image File, Latitude, Longitude.<br>
+<strong>3.2.2.3 Processing:</strong> Save document to MongoDB, initialize status as 'Pending', store image in public/storage.<br>
+<strong>3.2.2.4 Outputs:</strong> Success message, new entry on Citizen dashboard.<br>
+<strong>3.2.2.5 Error Handling:</strong> Form validation errors if required fields are missing.</p>
+
+<h4>3.2.3 Complaint Assignment (Admin)</h4>
+<p><strong>3.2.3.1 Introduction:</strong> Admins assigning verified tasks.<br>
+<strong>3.2.3.2 Inputs:</strong> Worker Selection ID.<br>
+<strong>3.2.3.3 Processing:</strong> Update complaint document with worker_id, change status to 'Assigned'. Trigger ComplaintStatusUpdated notification.<br>
+<strong>3.2.3.4 Outputs:</strong> Updated UI reflecting assigned worker.</p>
+
+<h3>3.5 Non-Functional Requirements</h3>
+<p><strong>3.5.1 Performance:</strong> Pages should load in less than 2 seconds on standard connections.<br>
+<strong>3.5.2 Reliability:</strong> The system shall properly lock finalized complaints (Resolved/Closed) from further edits to maintain data integrity.<br>
+<strong>3.5.3 Availability:</strong> Target 99% uptime during standard operation.<br>
+<strong>3.5.4 Security:</strong> Role middleware must prevent cross-role access (e.g., Citizens cannot access Admin routes). Passwords must be hashed using Bcrypt.<br>
+<strong>3.5.5 Maintainability:</strong> Codebase adheres to Laravel MVC standards and eloquent models.<br>
+<strong>3.5.6 Portability:</strong> Highly portable web application containerizable via Docker.</p>
+
+<h3>3.7 Design Constraints</h3>
+<p>Custom CSS overriding default framework styles to match the required high-end "Dribbble-quality" government portal aesthetic.</p>
+
+<h3>3.9 Other Requirements</h3>
+<p>N/A</p>
+
+<h2>4. Analysis Models</h2>
+<h3>4.1 Data Flow Diagrams (DFD)</h3>
+<p><em>(Please insert your DFD Images here illustrating User -> Web UI -> Controller -> MongoDB flow)</em></p>
+
+<br clear=all style='mso-special-character:line-break;page-break-before:always'>
+
+<h2>5. Github Link</h2>
+<p>[Insert GitHub Repository Link Here]</p>
+
+<h2>6. DEPLOYED LINK</h2>
+<p>[Insert Deployed Web Link Here]</p>
+
+<h2>7. CLIENT APPROVAL PROOF</h2>
+<p><em>(Insert Screenshot or Approval Document Here)</em></p>
+
+<h2>8. CLIENT LOCATION PROOF</h2>
+<p><em>(Insert Location Details/Map Screenshot Here)</em></p>
+
+<h2>9. TRANSACTION ID PROOF</h2>
+<p><em>(Insert Payment/Transaction ID details Here)</em></p>
+
+<h2>10. EMAIL ACKNOWLEDGEMENT</h2>
+<p><em>(Insert Screenshot of Email Acknowledgement Here)</em></p>
+
+<h2>11. GST No</h2>
+<p>[Insert GST Number Here, if applicable]</p>
+
+</body>
+</html>
